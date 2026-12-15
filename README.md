@@ -4,9 +4,31 @@ Markdown prompts and a Claude Code plugin for tracing code, debugging, comparing
 
 ## Claude Code quick start
 
-### Temporary setup for macOS and Linux
+With Git and Claude Code installed on macOS or Linux, choose one setup below. **Launch Claude from the project you want to work on.** Both options keep Superdev outside that project and load the plugin only for the session you start with `--plugin-dir`.
 
-Open a terminal **in the project you want Claude to work on**. With Git and Claude Code installed, paste this whole block.
+### Option 1 · Persistent setup (recommended)
+
+Clone once from any directory.
+
+```bash
+git clone https://github.com/abdillahinur/superdev.git "$HOME/.superdev"
+```
+
+From your project's root, run this each time you want to use Superdev.
+
+```bash
+claude --plugin-dir "$HOME/.superdev"
+```
+
+To update your local copy, run this from any directory before starting your next session.
+
+```bash
+git -C "$HOME/.superdev" pull --ff-only
+```
+
+### Option 2 · Temporary setup
+
+For a one-off session, paste this whole block in your project's root. It creates a fresh folder under `/tmp` and starts Claude in your current directory.
 
 ```bash
 SUPERDEV_DIR="$(mktemp -d /tmp/superdev.XXXXXXXX)" &&
@@ -14,7 +36,15 @@ SUPERDEV_DIR="$(mktemp -d /tmp/superdev.XXXXXXXX)" &&
   claude --plugin-dir "$SUPERDEV_DIR"
 ```
 
-This clones Superdev into a unique folder under `/tmp` and starts Claude in your current project. The plugin loads for this session only. The setup leaves your project files and global plugin settings unchanged.
+After exiting Claude, run this from any project in the same terminal while the temporary folder still exists.
+
+```bash
+claude --plugin-dir "$SUPERDEV_DIR"
+```
+
+Exiting Claude unloads the plugin. The temporary clone may remain on disk. Run `echo "$SUPERDEV_DIR"` in the same terminal to locate it, then remove that folder when you're done. If the folder is gone, repeat the temporary setup.
+
+### Verify either setup
 
 In Claude Code, type `/superdev:` to see the seven commands. Start with a read-only overview of the current project.
 
@@ -23,20 +53,6 @@ In Claude Code, type `/superdev:` to see the seven commands. Start with a read-o
 ```
 
 The overview maps components, follows one example flow, lists startup and test commands, and recommends three files to read first. It leaves the commands unexecuted. Add a focus with `/superdev:overview API services`, then use `/superdev:trace` to follow a specific operation.
-
-### Reuse the same clone
-
-After exiting Claude, run this from any project in the same terminal while the temporary folder still exists.
-
-```bash
-claude --plugin-dir "$SUPERDEV_DIR"
-```
-
-If you already have a local copy, replace `"$SUPERDEV_DIR"` with its absolute path. Point to the folder containing `.claude-plugin/` and `skills/`.
-
-### Cleanup
-
-Exiting Claude unloads the plugin. The temporary clone may remain on disk. Run `echo "$SUPERDEV_DIR"` in the same terminal to locate it, then remove that folder when you're done. If the folder is gone, repeat the temporary setup.
 
 If the commands are missing, check `claude --help` for `--plugin-dir` and confirm the path points to the Superdev root. See the [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference).
 
