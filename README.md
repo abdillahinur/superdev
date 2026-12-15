@@ -1,16 +1,46 @@
 # superdev
 
-Copyable Markdown prompts for everyday software development. Use them to trace unfamiliar code, reproduce a bug, compare designs, or review a change before opening a pull request.
+Markdown prompts and a Claude Code plugin for tracing code, debugging, comparing designs and reviewing changes. You can also [use the prompts directly](#pick-a-task).
 
-## Claude Code plugin
+## Claude Code quick start
 
-Keep this folder separate from the project you are working on. From that project's root, start a session with the plugin path. Adjust the path if you extracted it elsewhere.
+### Temporary setup for macOS and Linux
+
+Open a terminal **in the project you want Claude to work on**. With Git and Claude Code installed, paste this whole block.
 
 ```bash
-claude --plugin-dir "$HOME/Downloads/superdev"
+SUPERDEV_DIR="$(mktemp -d /tmp/superdev.XXXXXXXX)" &&
+  git clone --depth 1 https://github.com/abdillahinur/superdev.git "$SUPERDEV_DIR" &&
+  claude --plugin-dir "$SUPERDEV_DIR"
 ```
 
-Type `/superdev:` to see the commands. Each skill runs when you explicitly invoke it.
+This clones Superdev into a unique folder under `/tmp` and starts Claude in your current project. The plugin loads for this session only. The setup leaves your project files and global plugin settings unchanged.
+
+In Claude Code, type `/superdev:` to see the six commands. Try this first.
+
+```text
+/superdev:trace Find the main entry point and trace one operation through the project.
+```
+
+### Reuse the same clone
+
+After exiting Claude, run this from any project in the same terminal while the temporary folder still exists.
+
+```bash
+claude --plugin-dir "$SUPERDEV_DIR"
+```
+
+If you already have a local copy, replace `"$SUPERDEV_DIR"` with its absolute path. Point to the folder containing `.claude-plugin/` and `skills/`.
+
+### Cleanup
+
+Exiting Claude unloads the plugin. The temporary clone may remain on disk. Run `echo "$SUPERDEV_DIR"` in the same terminal to locate it, then remove that folder when you're done. If the folder is gone, repeat the temporary setup.
+
+If the commands are missing, check `claude --help` for `--plugin-dir` and confirm the path points to the Superdev root. See the [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference).
+
+## Plugin commands
+
+Each skill runs when you explicitly invoke it.
 
 | Command | Purpose | Access requested |
 | --- | --- | --- |
