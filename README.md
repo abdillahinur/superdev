@@ -16,11 +16,13 @@ SUPERDEV_DIR="$(mktemp -d /tmp/superdev.XXXXXXXX)" &&
 
 This clones Superdev into a unique folder under `/tmp` and starts Claude in your current project. The plugin loads for this session only. The setup leaves your project files and global plugin settings unchanged.
 
-In Claude Code, type `/superdev:` to see the six commands. Try this first.
+In Claude Code, type `/superdev:` to see the seven commands. Start with a read-only overview of the current project.
 
 ```text
-/superdev:trace Find the main entry point and trace one operation through the project.
+/superdev:overview
 ```
+
+The overview maps components, follows one example flow, lists startup and test commands, and recommends three files to read first. It leaves the commands unexecuted. Add a focus with `/superdev:overview API services`, then use `/superdev:trace` to follow a specific operation.
 
 ### Reuse the same clone
 
@@ -44,6 +46,7 @@ Each skill runs when you explicitly invoke it.
 
 | Command | Purpose | Access requested |
 | --- | --- | --- |
+| [`/superdev:overview`](skills/overview/SKILL.md) | Map an unfamiliar codebase and find where to start. | Inspect files |
 | [`/superdev:trace`](skills/trace/SKILL.md) | Trace a behaviour from its entry point to the result. | Inspect files |
 | [`/superdev:repro`](skills/repro/SKILL.md) | Prepare a minimal local reproduction and a control case. | Inspect files |
 | [`/superdev:design`](skills/design/SKILL.md) | Compare a proposed design with one viable alternative. | Inspect files |
